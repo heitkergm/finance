@@ -30,6 +30,6 @@ public class AuditorAwareImpl implements AuditorAware<String>
 
         // Returns the logged-in username
         User tokenPrincipal = (User) authentication.getPrincipal ();
-        return Optional.of ((String) tokenPrincipal.getUsername ());
+        return Optional.of (tokenPrincipal.getUsername ());
     }
 }
