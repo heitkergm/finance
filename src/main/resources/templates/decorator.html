@@ -18,6 +18,11 @@
               data-th-href="@{|/css/style-blue.css|}" />
     </head>
     <body>
+        <form name="logoutForm" method="POST" action="logout"
+              data-th-action="@{/logout}"
+              data-th-if="${#authorization.expression('isAuthenticated()')}">
+        </form>
+
         <nav class="navbar">
             <div class="navbar-brand navbar-center" data-layout-fragment="menu">
                 <a class="navbar-burger burger" data-target="sfMenu">
