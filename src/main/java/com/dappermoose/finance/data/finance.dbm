@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+CAUTION: Do not modify this file unless you know what you are doing.
+ Unexpected results may occur if the code is changed deliberately.
+-->
+<dbmodel pgmodeler-ver="1.2.3" use-changelog="false" max-obj-count="4"
+	 gen-disabled-objs-code="false" show-sys-schemas-rects="true"
+	 last-position="0,0" last-zoom="1"
+	 default-schema="public" default-owner="postgres"
+	 layers="Default layer"
+	 active-layers="0"
+	 layer-name-colors="#000000"
+	 layer-rect-colors="#b4b4b4"
+	 show-layer-names="false" show-layer-rects="false">
+<role name="finance"
+ inherit="true"
+ login="true"
+ password="********">
+</role>
+
+<database name="finance" encoding="UTF8" lc-collate="en_US.UTF-8" lc-ctype="en_US.UTF-8" is-template="false" allow-conns="true">
+	<role name="finance"/>
+	<tablespace name="pg_default"/>
+</database>
+
+<schema name="public" layers="0" rect-visible="true" fill-color="#e1e1e1" name-color="#000000" sql-disabled="true">
+</schema>
+
+<schema name="finance" layers="0" rect-visible="true" fill-color="#6d90f1" name-color="#000000">
+	<role name="finance"/>
+</schema>
+
+<table name="account" layers="0" collapse-mode="2" max-obj-count="12" z-value="0">
+	<schema name="finance"/>
+	<role name="finance"/>
+	<position x="60" y="60"/>
+	<column name="account_id" not-null="true">
+		<type name="bigint" length="0"/>
+	</column>
+	<column name="created_at" not-null="true">
+		<type name="timestamp with time zone" length="0" precision="6" with-timezone="true"/>
+	</column>
+	<column name="created_by" not-null="true">
+		<type name="character varying" length="32"/>
+	</column>
+	<column name="version" not-null="true">
+		<type name="bigint" length="0"/>
+	</column>
+	<column name="modified_at" not-null="true">
+		<type name="timestamp with time zone" length="0" precision="6" with-timezone="true"/>
+	</column>
+	<column name="modified_by" not-null="true">
+		<type name="character varying" length="32"/>
+	</column>
+	<column name="account_name" not-null="true">
+		<type name="character varying" length="32"/>
+	</column>
+	<column name="description" not-null="true">
+		<type name="character varying" length="256"/>
+	</column>
+	<column name="starting_balance" not-null="true">
+		<type name="numeric" length="10" precision="2"/>
+	</column>
+	<column name="user_id" not-null="true">
+		<type name="bigint" length="0"/>
+	</column>
+	<constraint name="account_pkey" type="pk-constr" table="finance.account">
+		<columns names="account_id" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="login_event" layers="0" collapse-mode="2" max-obj-count="8" z-value="0">
+	<schema name="finance"/>
+	<role name="finance"/>
+	<position x="520" y="60"/>
+	<column name="login_event_id" not-null="true">
+		<type name="bigint" length="0"/>
+	</column>
+	<column name="created_at" not-null="true">
+		<type name="timestamp with time zone" length="0" precision="6" with-timezone="true"/>
+	</column>
+	<column name="created_by" not-null="true">
+		<type name="character varying" length="32"/>
+	</column>
+	<column name="version" not-null="true">
+		<type name="bigint" length="0"/>
+	</column>
+	<column name="event_type" not-null="true">
+		<type name="character varying" length="6"/>
+	</column>
+	<column name="success" not-null="true">
+		<type name="boolean" length="0"/>
+	</column>
+	<column name="user_name" not-null="true">
+		<type name="character varying" length="32"/>
+	</column>
+	<constraint name="login_event_pkey" type="pk-constr" table="finance.login_event">
+		<columns names="login_event_id" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="login_user" layers="0" collapse-mode="2" max-obj-count="10" z-value="0">
+	<schema name="finance"/>
+	<role name="finance"/>
+	<position x="1000" y="60"/>
+	<column name="user_id" not-null="true">
+		<type name="bigint" length="0"/>
+	</column>
+	<column name="created_at" not-null="true">
+		<type name="timestamp with time zone" length="0" precision="6" with-timezone="true"/>
+	</column>
+	<column name="created_by" not-null="true">
+		<type name="character varying" length="32"/>
+	</column>
+	<column name="version" not-null="true">
+		<type name="bigint" length="0"/>
+	</column>
+	<column name="modified_at" not-null="true">
+		<type name="timestamp with time zone" length="0" precision="6" with-timezone="true"/>
+	</column>
+	<column name="modified_by" not-null="true">
+		<type name="character varying" length="32"/>
+	</column>
+	<column name="enabled" not-null="true">
+		<type name="boolean" length="0"/>
+	</column>
+	<column name="password" not-null="true">
+		<type name="character varying" length="255"/>
+	</column>
+	<column name="user_name" not-null="true">
+		<type name="character varying" length="32"/>
+	</column>
+	<constraint name="login_user_pkey" type="pk-constr" table="finance.login_user">
+		<columns names="user_id" ref-type="src-columns"/>
+	</constraint>
+	<constraint name="unique_user_name" type="uq-constr" table="finance.login_user">
+		<columns names="user_name" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<index name="account_fkey_user" table="finance.account"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
+	 index-type="btree" factor="90">
+		<idxelement use-sorting="false">
+			<column name="user_id"/>
+		</idxelement>
+</index>
+
+<sequence name="account_id_seq" cycle="false" start="1" increment="1" min-value="1" max-value="9223372036854775807" cache="1">
+	<schema name="finance"/>
+	<role name="finance"/>
+</sequence>
+
+<sequence name="login_event_id_seq" cycle="false" start="1" increment="1" min-value="1" max-value="9223372036854775807" cache="1">
+	<schema name="finance"/>
+	<role name="finance"/>
+</sequence>
+
+<sequence name="user_id_seq" cycle="false" start="1" increment="1" min-value="1" max-value="9223372036854775807" cache="1">
+	<schema name="finance"/>
+	<role name="finance"/>
+</sequence>
+
+<constraint name="fk_account_user" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="NO ACTION" del-action="NO ACTION" ref-table="finance.login_user" table="finance.account">
+	<columns names="user_id" ref-type="src-columns"/>
+	<columns names="user_id" ref-type="dst-columns"/>
+</constraint>
+
+<relationship name="rel_account_login_user" type="relfk" layers="0"
+	 custom-color="#80c57a"
+	 src-table="finance.account"
+	 dst-table="finance.login_user" reference-fk="fk_account_user"
+	 src-required="false" dst-required="true"/>
+
+</dbmodel>
