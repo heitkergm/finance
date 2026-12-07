@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<entity-mappings v="6.1.0" status="GENERATED" persistenceUnitName="DEFAULT_PU" sm="false" id="_17966057134761" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <entity abs="false" class="LoginEvent" v="true" xre="false" m="false" rootElement="_17966057134761" id="_17966057134782">
+        <attributes>
+            <basic optional="false" attribute-type="java.util.Date" v="true" name="createdAt" id="_17966057134856">
+                <temporal>TIMESTAMP</temporal>
+                <column name="created_at" unique="false" nullable="false" insertable="true" updatable="true" table="login_event"/>
+            </basic>
+            <basic optional="false" attribute-type="String" v="true" name="createdBy" id="_17966057134867">
+                <column name="created_by" unique="false" nullable="false" insertable="true" updatable="true" table="login_event" length="32"/>
+            </basic>
+            <basic optional="false" attribute-type="long" v="true" name="version" id="_17966057134868">
+                <column name="version" unique="false" nullable="false" insertable="true" updatable="true" table="login_event"/>
+            </basic>
+            <basic optional="false" attribute-type="String" v="true" name="eventType" id="_17966057134869">
+                <column name="event_type" unique="false" nullable="false" insertable="true" updatable="true" table="login_event" length="6"/>
+            </basic>
+            <basic optional="false" attribute-type="boolean" v="true" name="success" id="_179660571348610">
+                <column name="success" unique="false" nullable="false" insertable="true" updatable="true" table="login_event"/>
+            </basic>
+            <basic optional="false" attribute-type="String" v="true" name="userName" id="_179660571348611">
+                <column name="user_name" unique="false" nullable="false" insertable="true" updatable="true" table="login_event" length="32"/>
+            </basic>
+            <id attribute-type="Long" v="true" name="loginEventId" id="_17966057134845">
+                <column name="login_event_id" unique="false" nullable="false" insertable="true" updatable="true" table="login_event"/>
+            </id>
+        </attributes>
+        <table name="login_event"/>
+    </entity>
+    <entity abs="false" class="LoginUser" v="true" xre="false" m="false" rootElement="_17966057134761" id="_17966057134793">
+        <attributes>
+            <basic optional="false" attribute-type="java.util.Date" v="true" name="createdAt" id="_179660571348613">
+                <temporal>TIMESTAMP</temporal>
+                <column name="created_at" unique="false" nullable="false" insertable="true" updatable="true" table="login_user"/>
+            </basic>
+            <basic optional="false" attribute-type="String" v="true" name="createdBy" id="_179660571348614">
+                <column name="created_by" unique="false" nullable="false" insertable="true" updatable="true" table="login_user" length="32"/>
+            </basic>
+            <basic optional="false" attribute-type="long" v="true" name="version" id="_179660571348615">
+                <column name="version" unique="false" nullable="false" insertable="true" updatable="true" table="login_user"/>
+            </basic>
+            <basic optional="false" attribute-type="java.util.Date" v="true" name="modifiedAt" id="_179660571348616">
+                <temporal>TIMESTAMP</temporal>
+                <column name="modified_at" unique="false" nullable="false" insertable="true" updatable="true" table="login_user"/>
+            </basic>
+            <basic optional="false" attribute-type="String" v="true" name="modifiedBy" id="_179660571348617">
+                <column name="modified_by" unique="false" nullable="false" insertable="true" updatable="true" table="login_user" length="32"/>
+            </basic>
+            <basic optional="false" attribute-type="boolean" v="true" name="enabled" id="_179660571348618">
+                <column name="enabled" unique="false" nullable="false" insertable="true" updatable="true" table="login_user"/>
+            </basic>
+            <basic optional="false" attribute-type="String" v="true" name="password" id="_179660571348619">
+                <column name="password" unique="false" nullable="false" insertable="true" updatable="true" table="login_user" length="255"/>
+            </basic>
+            <basic optional="false" attribute-type="String" v="true" name="userName" id="_179660571348620">
+                <column name="user_name" unique="false" nullable="false" insertable="true" updatable="true" table="login_user" length="32"/>
+            </basic>
+            <one-to-many own="false" connected-entity-id="_17966057134794" connected-attribute-id="_179660571348731" v="true" name="accountCollection" id="_179660571348621"/>
+            <id attribute-type="Long" v="true" name="userId" id="_179660571348612">
+                <column name="user_id" unique="false" nullable="false" insertable="true" updatable="true" table="login_user"/>
+            </id>
+        </attributes>
+        <table name="login_user">
+            <unique-constraint>
+                <column-name>user_name</column-name>
+            </unique-constraint>
+        </table>
+    </entity>
+    <entity abs="false" class="Account" v="true" xre="false" m="false" rootElement="_17966057134761" id="_17966057134794">
+        <attributes>
+            <basic optional="false" attribute-type="java.util.Date" v="true" name="createdAt" id="_179660571348723">
+                <temporal>TIMESTAMP</temporal>
+                <column name="created_at" unique="false" nullable="false" insertable="true" updatable="true" table="account"/>
+            </basic>
+            <basic optional="false" attribute-type="String" v="true" name="createdBy" id="_179660571348724">
+                <column name="created_by" unique="false" nullable="false" insertable="true" updatable="true" table="account" length="32"/>
+            </basic>
+            <basic optional="false" attribute-type="long" v="true" name="version" id="_179660571348725">
+                <column name="version" unique="false" nullable="false" insertable="true" updatable="true" table="account"/>
+            </basic>
+            <basic optional="false" attribute-type="java.util.Date" v="true" name="modifiedAt" id="_179660571348726">
+                <temporal>TIMESTAMP</temporal>
+                <column name="modified_at" unique="false" nullable="false" insertable="true" updatable="true" table="account"/>
+            </basic>
+            <basic optional="false" attribute-type="String" v="true" name="modifiedBy" id="_179660571348727">
+                <column name="modified_by" unique="false" nullable="false" insertable="true" updatable="true" table="account" length="32"/>
+            </basic>
+            <basic optional="false" attribute-type="String" v="true" name="accountName" id="_179660571348728">
+                <column name="account_name" unique="false" nullable="false" insertable="true" updatable="true" table="account" length="32"/>
+            </basic>
+            <basic optional="false" attribute-type="String" v="true" name="description" id="_179660571348729">
+                <column name="description" unique="false" nullable="false" insertable="true" updatable="true" table="account" length="256"/>
+            </basic>
+            <basic optional="false" attribute-type="java.math.BigDecimal" v="true" name="startingBalance" id="_179660571348730">
+                <column name="starting_balance" unique="false" nullable="false" insertable="true" updatable="true" table="account" precision="10" scale="2"/>
+            </basic>
+            <many-to-one optional="false" connected-entity-id="_17966057134793" connected-attribute-id="_179660571348621" v="true" name="userId" id="_179660571348731">
+                <join-column name="USER_ID" rc="USER_ID" unique="false" nullable="true" insertable="true" updatable="true"/>
+            </many-to-one>
+            <id attribute-type="Long" v="true" name="accountId" id="_179660571348722">
+                <column name="account_id" unique="false" nullable="false" insertable="true" updatable="true" table="account"/>
+            </id>
+        </attributes>
+        <table name="account"/>
+    </entity>
+</entity-mappings>
