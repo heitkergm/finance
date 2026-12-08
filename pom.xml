@@ -49,11 +49,13 @@
         <jackson-bom.version>3.3.0</jackson-bom.version>
         <lettuce.version>7.9.0.RELEASE</lettuce.version>
         <logback.version>1.6.8</logback.version>
+        <jakarta-xml-bind.version>4.0.6</jakarta-xml-bind.version>
+
         <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
         <mockito.version>5.25.0</mockito.version>
-        <netty.version>4.2.21.Final</netty.version>
+        <netty.version>4.2.22.Final</netty.version>
         <postgresql.version>42.7.15</postgresql.version>
-        <tomcat.version>11.0.29</tomcat.version>
+        <tomcat.version>11.0.30</tomcat.version>
         <versions-maven-plugin.version>2.26.0</versions-maven-plugin.version>
 
         <!-- pmd -->
@@ -120,7 +122,6 @@
         <dependency>
             <groupId>org.hibernate.orm</groupId>
             <artifactId>hibernate-jcache</artifactId>
-            <version>${hibernate.version}</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -356,6 +357,7 @@
                 <version>1.18.20.0</version>
                 <executions>
                     <execution>
+                        <?m2e ignore?>
                         <phase>generate-sources</phase>
                         <goals>
                             <goal>delombok</goal>
@@ -412,7 +414,6 @@
             <plugin>
                 <groupId>io.github.git-commit-id</groupId>
                 <artifactId>git-commit-id-maven-plugin</artifactId>
-                <version>${git-commit-id-maven-plugin.version}</version>
                 <executions>
                     <execution>
                         <goals>
@@ -429,7 +430,6 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
-                <version>${maven-dependency-plugin.version}</version>
                 <executions>
                     <execution>
                         <goals><goal>properties</goal></goals>
@@ -439,7 +439,6 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>${maven-surefire-plugin.version}</version>
                 <configuration>
                     <argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar}</argLine>
                 </configuration>
@@ -447,7 +446,6 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>versions-maven-plugin</artifactId>
-                <version>${versions-maven-plugin.version}</version>
             </plugin>
             <plugin>
                 <groupId>org.jacoco</groupId>
@@ -465,7 +463,6 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
-                <version>${maven-enforcer-plugin.version}</version>
                 <executions>
                     <execution>
                         <?m2e ignore?>
@@ -488,7 +485,6 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>${maven-compiler-plugin.version}</version>
                 <configuration>
                     <release>${java.version}</release>
                     <source>${java.version}</source>
@@ -558,6 +554,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-report-plugin</artifactId>
+                <version>${maven-surefire-plugin.version}</version>
                 <reportSets>
                     <reportSet>
                         <reports>
