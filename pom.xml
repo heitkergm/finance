@@ -329,6 +329,7 @@
                         <skipProvidedScope>true</skipProvidedScope>
                         <assemblyAnalyzerEnabled>false</assemblyAnalyzerEnabled>
                         <nodeAnalyzerEnabled>false</nodeAnalyzerEnabled>
+                        <retireJsAnalyzerEnabled>false</retireJsAnalyzerEnabled>
                     </configuration>
                 </plugin>
                 <plugin>
