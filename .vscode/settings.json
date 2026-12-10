@@ -4,5 +4,7 @@
             "command": "clean verify site",
             "debug": false
         }
-    ]
+    ],
+    "java.checkstyle.configuration": "${workspaceFolder}/config/checkstyle.xml",
+    "java.checkstyle.version": "14.5.0"
 }
