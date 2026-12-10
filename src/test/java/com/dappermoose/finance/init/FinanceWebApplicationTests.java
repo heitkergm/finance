@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 class FinanceWebApplicationTests
 {
     @Test
-    void contextLoads ()
+    void contextLoads()
     {
     }
 }

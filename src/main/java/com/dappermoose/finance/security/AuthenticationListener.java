@@ -31,10 +31,10 @@ public class AuthenticationListener implements ApplicationListener<AbstractAuthe
 
     @Override
     @Transactional
-    public void onApplicationEvent (@NonNull final AbstractAuthenticationEvent e)
+    public void onApplicationEvent(@NonNull final AbstractAuthenticationEvent e)
     {
         // deepcode ignore LogLevelCheck: don't care
-        log.debug ("login event + " + e.toString ());
+        log.debug("login event + " + e.toString());
 
         if (!(e instanceof AuthenticationSuccessEvent ||
               e instanceof AbstractAuthenticationFailureEvent ||
@@ -43,7 +43,7 @@ public class AuthenticationListener implements ApplicationListener<AbstractAuthe
             return;
         }
 
-        Object obj = e.getAuthentication ().getPrincipal ();
+        Object obj = e.getAuthentication().getPrincipal();
 
         String userName;
         if (obj instanceof String)
@@ -52,32 +52,32 @@ public class AuthenticationListener implements ApplicationListener<AbstractAuthe
         }
         else if (obj instanceof UserDetails)
         {
-            userName = ((UserDetails) obj).getUsername ();
+            userName = ((UserDetails) obj).getUsername();
         }
         else
         {
             userName = "SYSTEM";
         }
 
-        LoginEvent loginEvent = new LoginEvent ();
+        LoginEvent loginEvent = new LoginEvent();
 
-        loginEvent.setUserName (userName);
+        loginEvent.setUserName(userName);
 
         if (e instanceof AbstractAuthenticationFailureEvent)
         {
-            loginEvent.setSuccess (Boolean.FALSE);
-            loginEvent.setEventType (LoginEvent.LOGIN_EVENT);
+            loginEvent.setSuccess(Boolean.FALSE);
+            loginEvent.setEventType(LoginEvent.LOGIN_EVENT);
         }
         else if (e instanceof AuthenticationSuccessEvent)
         {
-            loginEvent.setEventType (LoginEvent.LOGIN_EVENT);
-            loginEvent.setSuccess (Boolean.TRUE);
+            loginEvent.setEventType(LoginEvent.LOGIN_EVENT);
+            loginEvent.setSuccess(Boolean.TRUE);
         }
         else
         {
-            loginEvent.setEventType (LoginEvent.LOGOUT_EVENT);
-            loginEvent.setSuccess (Boolean.TRUE);
+            loginEvent.setEventType(LoginEvent.LOGOUT_EVENT);
+            loginEvent.setSuccess(Boolean.TRUE);
         }
-        loginEventRepository.save (loginEvent);
+        loginEventRepository.save(loginEvent);
     }
 }

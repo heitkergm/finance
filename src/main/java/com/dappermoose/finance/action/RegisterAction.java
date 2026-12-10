@@ -4,7 +4,6 @@ import java.util.List;
 
 import jakarta.inject.Inject;
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 
 import org.springframework.context.MessageSource;
@@ -29,7 +28,7 @@ import com.dappermoose.finance.formbean.RegisterUser;
  */
 
 @Controller
-@RequestMapping ("/register")
+@RequestMapping("/register")
 public class RegisterAction
 {
 
@@ -52,10 +51,10 @@ public class RegisterAction
      * @return the string
      */
     @GetMapping
-    public String mainAction (final Model model)
+    public String mainAction(final Model model)
     {
-        RegisterUser ru = new RegisterUser ();
-        model.addAttribute ("register", ru);
+        RegisterUser ru = new RegisterUser();
+        model.addAttribute("register", ru);
         return "register";
     }
 
@@ -68,40 +67,38 @@ public class RegisterAction
      * @param request the request
      * @return the string
      */
-    @Transactional
     @PostMapping
-    public String processRegisterAction (
-            @Valid @ModelAttribute ("register") final RegisterUser register,
+    public String processRegisterAction(
+            @Valid @ModelAttribute("register") final RegisterUser register,
             final BindingResult res, final Model model,
             final HttpServletRequest request)
     {
-        if (res.hasErrors ())
+        if (res.hasErrors())
         {
-            model.addAttribute ("register", register);
-//            model.addAttribute ("tzones", context.getBean ("tzones"));
+            model.addAttribute("register", register);
             return "register";
         }
 
         // check if the user already exists
-        final List<LoginUser> users = userRepository.findByUserName (register
-                .getUserName ());
-        if (users.size () > 0)
+        final List<LoginUser> users = userRepository.findByUserName(register
+                .getUserName());
+        if (users.size() > 0)
         {
-            final ObjectError objErr = new ObjectError ("RegisterUser",
-                    messageSource.getMessage ("register.duplicateUser", null,
-                            request.getLocale ()));
-            res.addError (objErr);
-            model.addAttribute ("register", register);
-//             model.addAttribute ("tzones", context.getBean ("tzones"));
+            final ObjectError objErr = new ObjectError("RegisterUser",
+                    messageSource.getMessage("register.duplicateUser", null,
+                            request.getLocale()));
+            res.addError(objErr);
+            model.addAttribute("register", register);
+
             return "register";
         }
 
         // create user bean
-        final LoginUser user = new LoginUser ();
-        user.setUserName (register.getUserName ());
-        user.setPassword (passwordEncoder.encode (register.getPassword ()));
-        user.setEnabled (Boolean.TRUE);
-        userRepository.save (user);
+        final LoginUser user = new LoginUser();
+        user.setUserName(register.getUserName());
+        user.setPassword(passwordEncoder.encode(register.getPassword()));
+        user.setEnabled(Boolean.TRUE);
+        userRepository.save(user);
 
         return "redirect:/main";
     }

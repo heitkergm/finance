@@ -21,14 +21,14 @@ import lombok.extern.slf4j.Slf4j;
  * @author Matt Heitker
  */
 @Slf4j
-@ComponentScan ({ "com.dappermoose.finance.data",
-                  "com.dappermoose.finance.action",
-                  "com.dappermoose.finance.security",
-                  "com.dappermoose.finance.init" })
-@EnableJpaRepositories (basePackages = "com.dappermoose.finance.dao")
+@ComponentScan({ "com.dappermoose.finance.data",
+                 "com.dappermoose.finance.action",
+                 "com.dappermoose.finance.security",
+                 "com.dappermoose.finance.init" })
+@EnableJpaRepositories(basePackages = "com.dappermoose.finance.dao")
 @EnableJpaAuditing
 @Configuration
-@EntityScan ("com.dappermoose.finance.data")
+@EntityScan("com.dappermoose.finance.data")
 public class SpringWebConfig implements WebMvcConfigurer
 {
     /*
@@ -40,10 +40,10 @@ public class SpringWebConfig implements WebMvcConfigurer
      * ViewControllerRegistry)
      */
     @Override
-    public void addViewControllers (@NonNull final ViewControllerRegistry registry)
+    public void addViewControllers(@NonNull final ViewControllerRegistry registry)
     {
-        registry.addRedirectViewController ("/", "/main");
-        registry.addViewController ("/login");
+        registry.addRedirectViewController("/", "/main");
+        registry.addViewController("/login");
     }
 
     // beans for i18n
@@ -53,11 +53,11 @@ public class SpringWebConfig implements WebMvcConfigurer
      * @return the message source
      */
     @Bean
-    MessageSource messageSource ()
+    MessageSource messageSource()
     {
-        final ReloadableResourceBundleMessageSource source = new ReloadableResourceBundleMessageSource ();
-        source.setCacheSeconds (60);
-        source.setBasenames ("classpath:messages", "classpath:ValidationMessages");
+        final ReloadableResourceBundleMessageSource source = new ReloadableResourceBundleMessageSource();
+        source.setCacheSeconds(60);
+        source.setBasenames("classpath:messages", "classpath:ValidationMessages");
         return source;
     }
 }

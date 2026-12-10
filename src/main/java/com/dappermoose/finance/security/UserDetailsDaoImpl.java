@@ -19,26 +19,26 @@ import com.dappermoose.finance.data.LoginUser;
  *
  * @author matthewheitker
  */
-@Service ("authService")
+@Service("authService")
 public class UserDetailsDaoImpl implements UserDetailsService
 {
     @Inject
     private LoginUserRepository userRepository;
 
     @Override
-    public UserDetails loadUserByUsername (final String userName) throws UsernameNotFoundException
+    public UserDetails loadUserByUsername(final String userName) throws UsernameNotFoundException
     {
-        List<LoginUser> users = userRepository.findByUserName (userName);
+        List<LoginUser> users = userRepository.findByUserName(userName);
 
-        if (users.size () <= 0)
+        if (users.size() <= 0)
         {
-            throw new UsernameNotFoundException ("User Name " + userName + " not found.");
+            throw new UsernameNotFoundException("User Name " + userName + " not found.");
         }
 
-        LoginUser luser = users.get (0);
+        LoginUser luser = users.get(0);
 
-        UserDetails user = new User (luser.getUserName (), luser.getPassword (),
-                luser.getEnabled (), true, true, true,
+        UserDetails user = new User(luser.getUserName(), luser.getPassword(),
+                luser.getEnabled(), true, true, true,
                 AuthorityUtils.NO_AUTHORITIES);
 
         return user;

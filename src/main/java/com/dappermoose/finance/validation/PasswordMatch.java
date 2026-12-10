@@ -13,9 +13,9 @@ import jakarta.validation.Payload;
  *
  * @author Matt Heitker
  */
-@Retention (RetentionPolicy.RUNTIME)
-@Target ({ ElementType.TYPE, ElementType.ANNOTATION_TYPE })
-@Constraint (validatedBy = PasswordMatchImpl.class)
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ ElementType.TYPE, ElementType.ANNOTATION_TYPE })
+@Constraint(validatedBy = PasswordMatchImpl.class)
 public @interface PasswordMatch
 {
     /**

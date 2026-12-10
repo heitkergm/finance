@@ -12,24 +12,24 @@ import org.springframework.stereotype.Component;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Component ("auditorProvider")
+@Component("auditorProvider")
 public class AuditorAwareImpl implements AuditorAware<String>
 {
     @Override
-    public Optional<String> getCurrentAuditor ()
+    public Optional<String> getCurrentAuditor()
     {
-        Authentication authentication = SecurityContextHolder.getContext ().getAuthentication ();
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
-        log.debug ("auditor-provider - authentication + " + authentication);
+        log.debug("auditor-provider - authentication + " + authentication);
         if (authentication == null ||
-            !authentication.isAuthenticated () ||
+            !authentication.isAuthenticated() ||
             !(authentication instanceof UsernamePasswordAuthenticationToken))
         {
-            return Optional.of ("SYSTEM");
+            return Optional.of("SYSTEM");
         }
 
         // Returns the logged-in username
-        User tokenPrincipal = (User) authentication.getPrincipal ();
-        return Optional.of (tokenPrincipal.getUsername ());
+        User tokenPrincipal = (User) authentication.getPrincipal();
+        return Optional.of(tokenPrincipal.getUsername());
     }
 }

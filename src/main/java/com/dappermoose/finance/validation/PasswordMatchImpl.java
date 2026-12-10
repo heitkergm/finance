@@ -29,12 +29,12 @@ public class PasswordMatchImpl implements ConstraintValidator<PasswordMatch, Obj
      * Annotation)
      */
     @Override
-    public void initialize (final PasswordMatch pm)
+    public void initialize(final PasswordMatch pm)
     {
-        password = pm.password ();
-        repassword = pm.repassword ();
-        log.debug ("password is: " + password);
-        log.debug ("repassword is: " + repassword);
+        password = pm.password();
+        repassword = pm.repassword();
+        log.debug("password is: " + password);
+        log.debug("repassword is: " + repassword);
     }
 
     /*
@@ -44,19 +44,19 @@ public class PasswordMatchImpl implements ConstraintValidator<PasswordMatch, Obj
      * jakarta.validation.ConstraintValidatorContext)
      */
     @Override
-    public boolean isValid (final Object obj, final ConstraintValidatorContext ctx)
+    public boolean isValid(final Object obj, final ConstraintValidatorContext ctx)
     {
         // get field value
 
-        BeanWrapper bean = PropertyAccessorFactory.forBeanPropertyAccess (obj);
-        final Object pw = bean.getPropertyValue (password);
-        final Object rpw = bean.getPropertyValue (repassword);
-        log.debug ("password is " + ((String) pw));
-        log.debug ("repeated password is " + ((String) rpw));
+        BeanWrapper bean = PropertyAccessorFactory.forBeanPropertyAccess(obj);
+        final Object pw = bean.getPropertyValue(password);
+        final Object rpw = bean.getPropertyValue(repassword);
+        log.debug("password is " + ((String) pw));
+        log.debug("repeated password is " + ((String) rpw));
         if (pw == null || rpw == null)
         {
             return false;
         }
-        return pw.equals (rpw);
+        return pw.equals(rpw);
     }
 }

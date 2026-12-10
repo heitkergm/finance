@@ -39,20 +39,20 @@ public class MainAction
      *
      * @return the string
      */
-    @RequestMapping ("/main")
-    public String mainAction (final Model model, final Principal principal)
+    @RequestMapping("/main")
+    public String mainAction(final Model model, final Principal principal)
     {
-        final List<LoginUser> logins = loginRepository.findByUserName (principal.getName ());
-        final List<Account> accounts = accountRepository.findByUser (logins.get (0));
-        model.addAttribute ("accounts", accounts);
+        final List<LoginUser> logins = loginRepository.findByUserName(principal.getName());
+        final List<Account> accounts = accountRepository.findByUser(logins.get(0));
+        model.addAttribute("accounts", accounts);
 
         // get the overall balance.
-        BigDecimal balance = BigDecimal.ZERO.setScale (2);
+        BigDecimal balance = BigDecimal.ZERO.setScale(2);
         for (final Account acct : accounts)
         {
-            balance = balance.add (acct.getStartingBalance ().setScale (2));
+            balance = balance.add(acct.getStartingBalance().setScale(2));
         }
-        model.addAttribute ("balance", balance);
+        model.addAttribute("balance", balance);
 
         return "main";
     }

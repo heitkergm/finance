@@ -32,7 +32,7 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Controller
 @Slf4j
-@RequestMapping ("/changepwd")
+@RequestMapping("/changepwd")
 public class ChangePasswordAction
 {
     /** The user repository. */
@@ -54,18 +54,18 @@ public class ChangePasswordAction
      * @return the string
      */
     @GetMapping
-    public String mainAction (final Model model)
+    public String mainAction(final Model model)
     {
-        final ChangePwd changepwd = new ChangePwd ();
-        String userName = ((User) SecurityContextHolder.getContext ()
-                .getAuthentication ().getPrincipal ()).getUsername ();
+        final ChangePwd changepwd = new ChangePwd();
+        String userName = ((User) SecurityContextHolder.getContext()
+                .getAuthentication().getPrincipal()).getUsername();
 
-        List<LoginUser> users = userRepository.findByUserName (userName);
+        List<LoginUser> users = userRepository.findByUserName(userName);
 
-        LoginUser user = users.get (0);
-        changepwd.setUserName (user.getUserName ());
+        LoginUser user = users.get(0);
+        changepwd.setUserName(user.getUserName());
 
-        model.addAttribute ("changepwd", changepwd);
+        model.addAttribute("changepwd", changepwd);
         return "changepwd";
     }
 
@@ -79,47 +79,47 @@ public class ChangePasswordAction
      * @return the string
      */
     @PostMapping
-    public String processRegisterAction (
-            @Valid @ModelAttribute ("changepwd") final ChangePwd changepwd,
+    public String processRegisterAction(
+            @Valid @ModelAttribute("changepwd") final ChangePwd changepwd,
             final BindingResult res, final Model model,
             final HttpServletRequest request)
     {
-        if (res.hasErrors ())
+        if (res.hasErrors())
         {
-            model.addAttribute ("changepwd", changepwd);
+            model.addAttribute("changepwd", changepwd);
             return "changepwd";
         }
 
         // check the current password, etc.
-        String userName = ((User) SecurityContextHolder.getContext ()
-                .getAuthentication ().getPrincipal ()).getUsername ();
+        String userName = ((User) SecurityContextHolder.getContext()
+                .getAuthentication().getPrincipal()).getUsername();
 
-        List<LoginUser> users = userRepository.findByUserName (userName);
+        List<LoginUser> users = userRepository.findByUserName(userName);
 
-        LoginUser user = users.get (0);
+        LoginUser user = users.get(0);
 
-        if (!passwordEncoder.matches (changepwd.getCurrentPassword (), user.getPassword ()))
+        if (!passwordEncoder.matches(changepwd.getCurrentPassword(), user.getPassword()))
         {
-            final ObjectError objErr = new ObjectError ("User",
-                    messageSource.getMessage ("changepwd.currpwd.bad", null,
-                            request.getLocale ()));
-            res.addError (objErr);
-            model.addAttribute ("changepwd", changepwd);
+            final ObjectError objErr = new ObjectError("User",
+                    messageSource.getMessage("changepwd.currpwd.bad", null,
+                            request.getLocale()));
+            res.addError(objErr);
+            model.addAttribute("changepwd", changepwd);
             return "changepwd";
         }
 
         // modify user bean
-        user.setPassword (passwordEncoder.encode (changepwd.getPassword ()));
-        userRepository.save (user);
+        user.setPassword(passwordEncoder.encode(changepwd.getPassword()));
+        userRepository.save(user);
 
         // logout
         try
         {
-            request.logout ();
+            request.logout();
         }
-        catch (ServletException se)
+        catch  (ServletException se)
         {
-            log.info ("Servlet exception upon logout " + se.getMessage ());
+            log.info("Servlet exception upon logout " + se.getMessage());
         }
 
         return "redirect:/main";

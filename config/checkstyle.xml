@@ -24,9 +24,7 @@ and open the template in the editor.
         <module name="GenericWhitespace"/>
         <module name="EmptyForInitializerPad"/>
         <module name="EmptyForIteratorPad"/>
-        <module name="MethodParamPad">
-            <property name="option" value="space"/>
-        </module>
+        <module name="MethodParamPad"/>
         <module name="ParenPad"/>
         <module name="TypecastParenPad"/>
         <module name="WhitespaceAfter"/>

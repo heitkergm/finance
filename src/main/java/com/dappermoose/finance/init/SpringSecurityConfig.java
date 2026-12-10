@@ -1,11 +1,15 @@
 package com.dappermoose.finance.init;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.password.DelegatingPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.crypto.password4j.Argon2Password4jPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -27,9 +31,14 @@ public class SpringSecurityConfig
      * @return the password encoder
      */
     @Bean
-    PasswordEncoder passwordEncoder ()
+    PasswordEncoder passwordEncoder()
     {
-        return new Argon2Password4jPasswordEncoder ();
+        Map<String, PasswordEncoder> encoders = new HashMap<>();
+        encoders.put("argon2", new Argon2Password4jPasswordEncoder());
+        DelegatingPasswordEncoder pwEncoder =  new DelegatingPasswordEncoder("argon2", encoders);
+        pwEncoder.setDefaultPasswordEncoderForMatches(new Argon2Password4jPasswordEncoder());
+
+        return pwEncoder;
     }
 
     /**
@@ -38,9 +47,9 @@ public class SpringSecurityConfig
      * @return the authentication listener
      */
     @Bean
-    AuthenticationListener authenticationListener ()
+    AuthenticationListener authenticationListener()
     {
-        return new AuthenticationListener ();
+        return new AuthenticationListener();
     }
 
     /**
@@ -50,16 +59,15 @@ public class SpringSecurityConfig
      * @return - the security filter chain object
      */
     @Bean
-    @Order (1)
-    SecurityFilterChain actuatorFilterChain (final HttpSecurity http) throws Exception
+    @Order(1)
+    SecurityFilterChain actuatorFilterChain(final HttpSecurity http) throws Exception
     {
         http
-            .securityMatcher ("/actuator/**")
-            .authorizeHttpRequests (actuatorRequest ->
-                actuatorRequest.anyRequest ().permitAll ()) 
+            .securityMatcher("/actuator/**")
+            .authorizeHttpRequests(actuatorRequest -> actuatorRequest.anyRequest().permitAll())
             // Disable CSRF globally for Actuator access
-            .csrf (csrf -> csrf.disable ());
-        return http.build ();
+            .csrf(csrf -> csrf.disable());
+        return http.build();
     }
 
     /**
@@ -69,29 +77,29 @@ public class SpringSecurityConfig
      * @return - the security filter chain object
      */
     @Bean
-    @Order (2)
-    SecurityFilterChain securityFilterChain (final HttpSecurity http) throws Exception
+    @Order(2)
+    SecurityFilterChain securityFilterChain(final HttpSecurity http) throws Exception
     {
         http
-            .formLogin (formLogin ->
-                formLogin.loginPage ("/login").permitAll ()
+            .formLogin(formLogin ->
+                formLogin.loginPage("/login").permitAll()
             )
-            .authorizeHttpRequests (authorizeHttpRequests ->
+            .authorizeHttpRequests(authorizeHttpRequests ->
                 authorizeHttpRequests
-                    .requestMatchers ("/images/**", "/css/**",
-                        "/webjars/**", "/register", "/error").permitAll ()
-                    .anyRequest ().authenticated ()
+                    .requestMatchers("/images/**", "/css/**",
+                        "/webjars/**", "/register", "/error").permitAll()
+                    .anyRequest().authenticated()
             )
-            .logout (logout ->
-                logout.invalidateHttpSession (true).logoutSuccessUrl ("/main")
-                      .clearAuthentication (true)
+            .logout(logout ->
+                logout.invalidateHttpSession(true).logoutSuccessUrl("/main")
+                      .clearAuthentication(true)
             )
-            .sessionManagement (sessionManagement ->
+            .sessionManagement(sessionManagement ->
                 sessionManagement
-                    .sessionCreationPolicy (SessionCreationPolicy.ALWAYS)
-                    .sessionFixation ()
+                    .sessionCreationPolicy(SessionCreationPolicy.ALWAYS)
+                    .sessionFixation()
             )
         ;
-        return http.build ();
+        return http.build();
     }
 }

@@ -21,14 +21,14 @@ public class MyErrorController implements ErrorController
      * @param model the model
      * @return the string
      */
-    @RequestMapping ("/error")
-    public String myErrorAction (final HttpServletRequest request,
+    @RequestMapping("/error")
+    public String myErrorAction(final HttpServletRequest request,
             final Model model)
     {
-        model.addAttribute ("status",
-                request.getAttribute ("jakarta.servlet.error.status_code"));
-        model.addAttribute ("reason",
-                request.getAttribute ("jakarta.servlet.error.message"));
+        model.addAttribute("status",
+                request.getAttribute("jakarta.servlet.error.status_code"));
+        model.addAttribute("reason",
+                request.getAttribute("jakarta.servlet.error.message"));
 
         return "httpError";
     }

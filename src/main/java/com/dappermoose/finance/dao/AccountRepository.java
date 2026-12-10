@@ -22,5 +22,5 @@ public interface AccountRepository extends CrudRepository<Account, Long>
      * @param user the user
      * @return the list
      */
-    List<Account> findByUser (LoginUser user);
+    List<Account> findByUser(LoginUser user);
 }

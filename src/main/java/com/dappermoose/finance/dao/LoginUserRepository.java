@@ -21,5 +21,5 @@ public interface LoginUserRepository extends JpaRepository<LoginUser, Long>
      * @param userName the user name
      * @return the list
      */
-    List<LoginUser> findByUserName (String userName);
+    List<LoginUser> findByUserName(String userName);
 }

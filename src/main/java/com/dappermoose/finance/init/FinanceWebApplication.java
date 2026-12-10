@@ -14,9 +14,9 @@ import lombok.NoArgsConstructor;
  *
  * @author Matt Heitker
  */
-@SpringBootApplication (exclude = UserDetailsServiceAutoConfiguration.class)
-@NoArgsConstructor (access = AccessLevel.PRIVATE)
-@SuppressWarnings ("checkstyle:HideUtilityClassConstructor")
+@SpringBootApplication(exclude = UserDetailsServiceAutoConfiguration.class)
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+@SuppressWarnings("checkstyle:HideUtilityClassConstructor")
 public final class FinanceWebApplication
 {
     /**
@@ -25,12 +25,12 @@ public final class FinanceWebApplication
      *
      * @param args the command line arguments
      */
-    @SuppressWarnings ("checkstyle:UncommentedMain")
-    public static void main (final String[] args)
+    @SuppressWarnings("checkstyle:UncommentedMain")
+    public static void main(final String[] args)
     {
-        TimeZone.setDefault (TimeZone.getTimeZone ("UTC"));
+        TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
 
-        SpringApplication.run (FinanceWebApplication.class, args);
+        SpringApplication.run(FinanceWebApplication.class, args);
     }
 
 }
