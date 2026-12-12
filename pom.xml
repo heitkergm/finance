@@ -472,7 +472,7 @@
                         <configuration>
                             <rules>
                                 <requireMavenVersion>
-                                    <version>3.10.2</version>
+                                    <version>3.10.3</version>
                                 </requireMavenVersion>
                                 <requireJavaVersion>
                                     <version>${java.version}</version>
