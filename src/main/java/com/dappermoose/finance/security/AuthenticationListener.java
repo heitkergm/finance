@@ -33,7 +33,6 @@ public class AuthenticationListener implements ApplicationListener<AbstractAuthe
     @Transactional
     public void onApplicationEvent(@NonNull final AbstractAuthenticationEvent e)
     {
-        // deepcode ignore LogLevelCheck: don't care
         log.debug("login event + " + e.toString());
 
         if (!(e instanceof AuthenticationSuccessEvent ||
