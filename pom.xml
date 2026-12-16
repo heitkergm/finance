@@ -620,6 +620,7 @@
                     <docfilessubdirs>true</docfilessubdirs>
                     <show>package</show>
                     <detectJavaApiLink>false</detectJavaApiLink>
+                    <serialwarn>true</serialwarn>
                     <links>
                         <link>https://docs.oracle.com/en/java/javase/${java.version}/docs/api/</link>
                         <link>https://docs.spring.io/spring-framework/docs/current/javadoc-api/</link>
@@ -628,6 +629,7 @@
                         <link>https://docs.spring.io/spring-data/jpa/reference/api/java/</link>
                         <link>https://docs.spring.io/spring-session/reference/api/java/</link>
                         <link>https://docs.spring.io/spring-security/reference/api/java/</link>
+                        <link>https://docs.hibernate.org/orm/7.4/javadocs/</link>
                     </links>
                     <linksource>true</linksource>
                     <sourcepath>target/generated-sources/delombok</sourcepath>
