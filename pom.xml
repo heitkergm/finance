@@ -360,8 +360,6 @@
                 <version>1.18.20.0</version>
                 <executions>
                     <execution>
-                        <?m2e ignore?>
-                        <phase>generate-sources</phase>
                         <goals>
                             <goal>delombok</goal>
                         </goals>
@@ -468,7 +466,6 @@
                 <artifactId>maven-enforcer-plugin</artifactId>
                 <executions>
                     <execution>
-                        <?m2e ignore?>
                         <id>default-cli</id>
                         <goals><goal>enforce</goal></goals>
                         <configuration>
