@@ -5,6 +5,7 @@ import java.util.TimeZone;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration;
+import org.springframework.context.ApplicationContext;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
@@ -30,7 +31,9 @@ public final class FinanceWebApplication
     {
         TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
 
-        SpringApplication.run(FinanceWebApplication.class, args);
-    }
+        ApplicationContext ctx = SpringApplication.run(
+            FinanceWebApplication.class, args);
 
+        MailUtils.sendStartupEmail(ctx);
+    }
 }

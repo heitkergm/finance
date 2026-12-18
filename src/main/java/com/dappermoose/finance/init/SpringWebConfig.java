@@ -5,6 +5,8 @@ import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.event.ContextClosedEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.context.support.ReloadableResourceBundleMessageSource;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
@@ -59,5 +61,11 @@ public class SpringWebConfig implements WebMvcConfigurer
         source.setCacheSeconds(60);
         source.setBasenames("classpath:messages", "classpath:ValidationMessages");
         return source;
+    }
+
+    @EventListener(ContextClosedEvent.class)
+    public void onContextClosed(final ContextClosedEvent event)
+    {
+        MailUtils.sendShutdownEmail(event.getApplicationContext());
     }
 }
