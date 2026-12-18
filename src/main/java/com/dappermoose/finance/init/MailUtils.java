@@ -13,17 +13,22 @@ import lombok.NoArgsConstructor;
 @SuppressWarnings("checkstyle:HideUtilityClassConstructor")
 public class MailUtils
 {
+    static ApplicationContext mainContext = null;
 
     static void sendStartupEmail(final ApplicationContext ctx)
     {
+        mainContext = ctx;
         sendFinanceMessage(ctx, (ctx.getMessage("mail.upmsg",
             new Object[] {}, Locale.getDefault())));
     }
 
     static void sendShutdownEmail(final ApplicationContext ctx)
     {
-        sendFinanceMessage(ctx, (ctx.getMessage("mail.downmsg",
-            new Object[] {}, Locale.getDefault())));
+        if (ctx == mainContext)
+        {
+            sendFinanceMessage(ctx, (ctx.getMessage("mail.downmsg",
+                new Object[] {}, Locale.getDefault())));
+        }
     }
 
     private static void sendFinanceMessage(final ApplicationContext ctx, final String message)
