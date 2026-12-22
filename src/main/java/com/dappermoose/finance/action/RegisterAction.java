@@ -82,7 +82,7 @@ public class RegisterAction
         // check if the user already exists
         final List<LoginUser> users = userRepository.findByUserName(register
                 .getUserName());
-        if (users.size() > 0)
+        if (!users.isEmpty())
         {
             final ObjectError objErr = new ObjectError("RegisterUser",
                     messageSource.getMessage("register.duplicateUser", null,

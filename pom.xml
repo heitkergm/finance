@@ -54,6 +54,8 @@
         <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
         <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
         <mockito.version>5.25.0</mockito.version>
+        <thymeleaf-extras-springsecurity.version>3.1.8.RELEASE</thymeleaf-extras-springsecurity.version>
+        <thymeleaf.version>3.1.8.RELEASE</thymeleaf.version>
         <versions-maven-plugin.version>2.26.0</versions-maven-plugin.version>
         <xmlunit2.version>2.14.1</xmlunit2.version>
 
@@ -566,6 +568,7 @@
                 <reportSets>
                     <reportSet>
                         <reports>
+                            <report>jxr-no-fork</report>
                             <report>test-jxr-no-fork</report>
                         </reports>
                     </reportSet>

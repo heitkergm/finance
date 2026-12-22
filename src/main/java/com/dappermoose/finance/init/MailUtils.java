@@ -18,16 +18,16 @@ public class MailUtils
     static void sendStartupEmail(final ApplicationContext ctx)
     {
         mainContext = ctx;
-        sendFinanceMessage(ctx, (ctx.getMessage("mail.upmsg",
-            new Object[] {}, Locale.getDefault())));
+        sendFinanceMessage(ctx, ctx.getMessage("mail.upmsg",
+            new Object[] {}, Locale.getDefault()));
     }
 
     static void sendShutdownEmail(final ApplicationContext ctx)
     {
-        if (ctx == mainContext)
+        if (ctx.equals(mainContext))
         {
-            sendFinanceMessage(ctx, (ctx.getMessage("mail.downmsg",
-                new Object[] {}, Locale.getDefault())));
+            sendFinanceMessage(ctx, ctx.getMessage("mail.downmsg",
+                new Object[] {}, Locale.getDefault()));
         }
     }
 

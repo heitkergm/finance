@@ -33,7 +33,10 @@ public class AuthenticationListener implements ApplicationListener<AbstractAuthe
     @Transactional
     public void onApplicationEvent(@NonNull final AbstractAuthenticationEvent e)
     {
-        log.debug("login event + " + e.toString());
+        if (log.isDebugEnabled())
+        {
+            log.debug("login event + {}", e.toString());
+        }
 
         if (!(e instanceof AuthenticationSuccessEvent ||
               e instanceof AbstractAuthenticationFailureEvent ||

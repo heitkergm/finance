@@ -19,17 +19,19 @@ public class AuditorAwareImpl implements AuditorAware<String>
     public Optional<String> getCurrentAuditor()
     {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        log.debug("auditor-provider - authentication + {}", authentication);
 
-        log.debug("auditor-provider - authentication + " + authentication);
-        if (authentication == null ||
-            !authentication.isAuthenticated() ||
-            !(authentication instanceof UsernamePasswordAuthenticationToken))
+        // instanceof fails if "authentication" is null
+        if (authentication instanceof UsernamePasswordAuthenticationToken &&
+            authentication.isAuthenticated())
+        {
+            // Returns the logged-in username
+            User tokenPrincipal = (User) authentication.getPrincipal();
+            return Optional.of(tokenPrincipal.getUsername());
+        }
+        else
         {
             return Optional.of("SYSTEM");
         }
-
-        // Returns the logged-in username
-        User tokenPrincipal = (User) authentication.getPrincipal();
-        return Optional.of(tokenPrincipal.getUsername());
     }
 }

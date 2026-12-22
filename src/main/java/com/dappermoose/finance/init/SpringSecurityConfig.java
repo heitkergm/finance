@@ -60,6 +60,7 @@ public class SpringSecurityConfig
      */
     @Bean
     @Order(1)
+    @SuppressWarnings("PMD.LambdaCanBeMethodReference")
     SecurityFilterChain actuatorFilterChain(final HttpSecurity http) throws Exception
     {
         http

@@ -30,17 +30,15 @@ public class UserDetailsDaoImpl implements UserDetailsService
     {
         List<LoginUser> users = userRepository.findByUserName(userName);
 
-        if (users.size() <= 0)
+        if (users.isEmpty())
         {
             throw new UsernameNotFoundException("User Name " + userName + " not found.");
         }
 
         LoginUser luser = users.get(0);
 
-        UserDetails user = new User(luser.getUserName(), luser.getPassword(),
-                luser.getEnabled(), true, true, true,
-                AuthorityUtils.NO_AUTHORITIES);
-
-        return user;
+        return new User(luser.getUserName(), luser.getPassword(),
+                        luser.getEnabled(), true, true,
+                        true, AuthorityUtils.NO_AUTHORITIES);
     }
 }

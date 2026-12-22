@@ -119,7 +119,10 @@ public class ChangePasswordAction
         }
         catch  (ServletException se)
         {
-            log.info("Servlet exception upon logout " + se.getMessage());
+            if (log.isInfoEnabled())
+            {
+                log.info("Servlet exception upon logout {}", se.getMessage());
+            }
         }
 
         return "redirect:/main";

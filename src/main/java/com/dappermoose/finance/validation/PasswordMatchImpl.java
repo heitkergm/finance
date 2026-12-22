@@ -33,8 +33,8 @@ public class PasswordMatchImpl implements ConstraintValidator<PasswordMatch, Obj
     {
         password = pm.password();
         repassword = pm.repassword();
-        log.debug("password is: " + password);
-        log.debug("repassword is: " + repassword);
+        log.debug("password is: {}", password);
+        log.debug("repassword is: {}", repassword);
     }
 
     /*
@@ -51,8 +51,12 @@ public class PasswordMatchImpl implements ConstraintValidator<PasswordMatch, Obj
         BeanWrapper bean = PropertyAccessorFactory.forBeanPropertyAccess(obj);
         final Object pw = bean.getPropertyValue(password);
         final Object rpw = bean.getPropertyValue(repassword);
-        log.debug("password is " + ((String) pw));
-        log.debug("repeated password is " + ((String) rpw));
+
+        if (log.isDebugEnabled())
+        {
+            log.debug("password is {}", (String) pw);
+            log.debug("repeated password is {}", (String) rpw);
+        }
         if (pw == null || rpw == null)
         {
             return false;

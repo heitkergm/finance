@@ -27,6 +27,7 @@ import lombok.extern.slf4j.Slf4j;
 @Setter
 @EqualsAndHashCode
 @EntityListeners (AuditingEntityListener.class)
+@SuppressWarnings("PMD.AbstractClassWithoutAnyMethod")
 public abstract class AbstractBaseEntity implements Serializable
 {
     private static final long serialVersionUID = -7277883433013289299L;
