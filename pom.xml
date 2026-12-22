@@ -43,7 +43,7 @@
         <awaitility.version>4.4.1</awaitility.version>
         <git-commit-id-maven-plugin.version>10.1.1</git-commit-id-maven-plugin.version>
         <glassfish-jaxb.version>4.0.10</glassfish-jaxb.version>
-        <groovy.version>6.0.1</groovy.version>
+        <groovy.version>6.0.2</groovy.version>
         <hibernate-validator.version>9.2.0.Final</hibernate-validator.version>
         <jackson-2-bom.version>2.23.1</jackson-2-bom.version>
         <jackson-bom.version>3.3.1</jackson-bom.version>
