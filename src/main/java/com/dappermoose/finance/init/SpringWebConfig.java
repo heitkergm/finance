@@ -1,6 +1,9 @@
 package com.dappermoose.finance.init;
 
+import org.apache.catalina.core.AprLifecycleListener;
+
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
+import org.springframework.boot.tomcat.TomcatServerCustomizer;
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -67,5 +70,12 @@ public class SpringWebConfig implements WebMvcConfigurer
     public void onContextClosed(final ContextClosedEvent event)
     {
         MailUtils.sendShutdownEmail(event.getApplicationContext());
+    }
+
+    @Bean
+    TomcatServerCustomizer aprServerCustomizer()
+    {
+        return server -> server.addLifecycleListener(
+               new AprLifecycleListener());
     }
 }
