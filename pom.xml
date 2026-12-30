@@ -41,6 +41,7 @@
 
         <!-- override parent -->
         <awaitility.version>4.4.1</awaitility.version>
+        <byte-buddy.version>1.18.18</byte-buddy.version>
         <git-commit-id-maven-plugin.version>10.1.1</git-commit-id-maven-plugin.version>
         <glassfish-jaxb.version>4.0.10</glassfish-jaxb.version>
         <groovy.version>6.0.2</groovy.version>
@@ -303,6 +304,7 @@
                     <artifactId>maven-pmd-plugin</artifactId>
                     <version>3.28.0</version>
                     <configuration>
+                        <targetJdk>${java.version}</targetJdk>
                         <rulesets>
                             <ruleset>file://${project.basedir}/config/pmd/java/quickstart.xml</ruleset>
                         </rulesets>
